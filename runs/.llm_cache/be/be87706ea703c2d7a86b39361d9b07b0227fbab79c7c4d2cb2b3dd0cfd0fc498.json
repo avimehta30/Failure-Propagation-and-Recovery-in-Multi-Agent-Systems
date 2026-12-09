@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"def region_codes\"}}", "tokens_in": 667, "tokens_out": 48, "latency_ms": 1578.0, "reasoning": "Check region_codes exists \u2014 it's referenced. The finding says config.settings.region_codes(). Let me verify region_codes in core/ids.py."}

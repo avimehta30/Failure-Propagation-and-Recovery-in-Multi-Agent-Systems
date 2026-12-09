@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"region\"}}", "tokens_in": 2000, "tokens_out": 48, "latency_ms": 1180.4, "reasoning": "Check core/models.py Household has region field, and regions.yaml structure. The plan relies on R4 (Household.region). Let me verify quickly."}

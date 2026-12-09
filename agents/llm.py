@@ -148,9 +148,13 @@ class LLM:
             return
         p = self.cache_dir / key[:2] / f"{key}.json"
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps({"model": self.model, "text": reply.text, "tokens_in": reply.tokens_in,
-                                 "tokens_out": reply.tokens_out, "latency_ms": round(reply.latency_ms, 1),
-                                 "reasoning": reply.reasoning}))
+        data = json.dumps({"model": self.model, "text": reply.text, "tokens_in": reply.tokens_in,
+                           "tokens_out": reply.tokens_out, "latency_ms": round(reply.latency_ms, 1),
+                           "reasoning": reply.reasoning})
+        # Write to a private file, then rename: parallel runs can write the same key without mixing their bytes.
+        tmp = p.with_name(f"{p.name}.{os.getpid()}.tmp")
+        tmp.write_text(data)
+        os.replace(tmp, p)
 
 
 class ScriptedLLM:

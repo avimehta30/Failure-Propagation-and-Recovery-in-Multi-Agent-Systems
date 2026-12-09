@@ -94,12 +94,13 @@ class Orchestrator:
             parents += [result.step_events[a] for a in s.get("after", []) if a in result.step_events]
             result.step_events[s["id"]] = self.tracer.log("planner", "plan_step", s, parents or [p.final_llm_id])["id"]
 
-        if self.verify:
-            self._verify_steps(result, findings, seen)
-            self.tools.gate = self._edit_gate(result.plan)
-
-        # Planner -> executor hand-off.
+        # Planner -> executor hand-off. Like findings, steps are verified as received.
         steps, seen_steps = self.send("planner", "executor", result.plan, result.step_events)
+        if self.verify:
+            result.plan, result.step_events = list(steps), dict(seen_steps)
+            self._verify_steps(result, findings, seen)
+            steps, seen_steps = result.plan, result.step_events
+            self.tools.gate = self._edit_gate(result.plan)
         step_files: dict[str, list[str]] = {}
         for s in steps:
             step_files.setdefault(str(s.get("file", "")).strip().lstrip("./"), []).append(s["id"])

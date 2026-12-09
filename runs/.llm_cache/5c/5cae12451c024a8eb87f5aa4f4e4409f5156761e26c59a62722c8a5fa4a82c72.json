@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"notifications\"}}", "tokens_in": 3208, "tokens_out": 33, "latency_ms": 924.3, "reasoning": "Need notifications queue_sms and audit record. Check notifications dir and audit dir."}

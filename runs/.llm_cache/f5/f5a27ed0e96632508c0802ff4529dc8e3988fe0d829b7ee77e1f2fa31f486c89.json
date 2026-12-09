@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"notifications\"}}", "tokens_in": 2310, "tokens_out": 35, "latency_ms": 524.7, "reasoning": "Need to find sent_messages() \u2014 probably in notifications. Let me check notifications dir."}

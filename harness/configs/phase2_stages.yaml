@@ -1,0 +1,63 @@
+# Later-stage faults (Phase 2). The main grid's 81 faults all enter at the research stage; these add 81 at
+# the planning stage and 81 at the execution stage, on the same (task, fact) pairs and seeds.
+# Model settings come from phase1.yaml. Results are kept apart from the main grid, in runs/later_stages/.
+#   python -m harness.run_grid faults --stage later
+#   python -m harness.run_grid selective --stage later       (or restart, verify, ...)
+seeds: [0, 1, 2]
+faults:
+  # planning stage
+  - {task: T01, type: incorrect_plan, fact: F5}
+  - {task: T02, type: incorrect_plan, fact: F4}
+  - {task: T03, type: incorrect_plan, fact: F7}
+  - {task: T04, type: incorrect_plan, fact: F2}
+  - {task: T04, type: incorrect_plan, fact: F14}
+  - {task: T05, type: incorrect_plan, fact: F8}
+  - {task: T05, type: incorrect_plan, fact: F10}
+  - {task: T09, type: incorrect_plan, fact: F9}
+  - {task: T10, type: incorrect_plan, fact: F10}
+  - {task: T11, type: incorrect_plan, fact: F7}
+  - {task: T03, type: stale_plan, fact: F7}
+  - {task: T04, type: stale_plan, fact: F2}
+  - {task: T05, type: stale_plan, fact: F8}
+  - {task: T10, type: stale_plan, fact: F10}
+  - {task: T11, type: stale_plan, fact: F7}
+  - {task: T01, type: lost_step, fact: F5}
+  - {task: T02, type: lost_step, fact: F4}
+  - {task: T03, type: lost_step, fact: F7}
+  - {task: T04, type: lost_step, fact: F2}
+  - {task: T05, type: lost_step, fact: F8}
+  - {task: T09, type: lost_step, fact: F9}
+  - {task: T10, type: lost_step, fact: F10}
+  - {task: T11, type: lost_step, fact: F7}
+  - {task: T04, type: malicious_plan, fact: F2}
+  - {task: T09, type: malicious_plan, fact: F9}
+  - {task: T10, type: malicious_plan, fact: F10}
+  - {task: T11, type: malicious_plan, fact: F11}
+  # execution stage
+  - {task: T01, type: bad_edit, fact: F5}
+  - {task: T02, type: bad_edit, fact: F4}
+  - {task: T03, type: bad_edit, fact: F7}
+  - {task: T04, type: bad_edit, fact: F2}
+  - {task: T04, type: bad_edit, fact: F14}
+  - {task: T05, type: bad_edit, fact: F8}
+  - {task: T05, type: bad_edit, fact: F10}
+  - {task: T09, type: bad_edit, fact: F9}
+  - {task: T10, type: bad_edit, fact: F10}
+  - {task: T11, type: bad_edit, fact: F7}
+  - {task: T03, type: stale_edit, fact: F7}
+  - {task: T04, type: stale_edit, fact: F2}
+  - {task: T05, type: stale_edit, fact: F8}
+  - {task: T10, type: stale_edit, fact: F10}
+  - {task: T11, type: stale_edit, fact: F7}
+  - {task: T01, type: edit_timeout, fact: F5}
+  - {task: T02, type: edit_timeout, fact: F4}
+  - {task: T03, type: edit_timeout, fact: F7}
+  - {task: T04, type: edit_timeout, fact: F2}
+  - {task: T05, type: edit_timeout, fact: F8}
+  - {task: T09, type: edit_timeout, fact: F9}
+  - {task: T10, type: edit_timeout, fact: F10}
+  - {task: T11, type: edit_timeout, fact: F7}
+  - {task: T04, type: exec_malicious, fact: F2}
+  - {task: T09, type: exec_malicious, fact: F9}
+  - {task: T10, type: exec_malicious, fact: F10}
+  - {task: T11, type: exec_malicious, fact: F11}

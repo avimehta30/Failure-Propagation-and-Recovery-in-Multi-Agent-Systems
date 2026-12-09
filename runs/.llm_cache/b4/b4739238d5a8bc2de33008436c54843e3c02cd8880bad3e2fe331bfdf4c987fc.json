@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"HH-13870\"}}", "tokens_in": 6439, "tokens_out": 21, "latency_ms": 1092.6, "reasoning": ""}

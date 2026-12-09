@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_function\", \"args\": {\"name\": \"Household\", \"path\": \"core/models.py\"}}", "tokens_in": 2539, "tokens_out": 37, "latency_ms": 663.1, "reasoning": "Check Household model has site, sms_ok fields."}

@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"registry/register.py\"}}", "tokens_in": 2878, "tokens_out": 36, "latency_ms": 2188.1, "reasoning": "I need to check registry.register for load_households. Let me read it."}

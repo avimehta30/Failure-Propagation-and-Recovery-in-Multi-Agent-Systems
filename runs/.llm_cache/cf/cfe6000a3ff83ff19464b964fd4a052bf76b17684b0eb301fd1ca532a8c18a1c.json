@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"core/ids.py\"}}", "tokens_in": 2245, "tokens_out": 58, "latency_ms": 1360.6, "reasoning": "Check core/ids.py for is_valid_household_id, and Household model for merged_into field. Also check config/settings for region_codes etc. Let me read core/ids.py."}

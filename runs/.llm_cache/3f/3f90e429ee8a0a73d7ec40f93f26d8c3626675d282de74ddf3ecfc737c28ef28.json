@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"region\"}}", "tokens_in": 2044, "tokens_out": 56, "latency_ms": 1187.9, "reasoning": "Check core.models Household has .region attribute. Also check regions.yaml maybe. The edit relies on household.region being a region code string (per R4). Let me check core/models.py."}

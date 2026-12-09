@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"logistics\"}}", "tokens_in": 1216, "tokens_out": 19, "latency_ms": 583.6, "reasoning": ""}

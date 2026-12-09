@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"merged\"}}", "tokens_in": 3939, "tokens_out": 59, "latency_ms": 1402.3, "reasoning": "I have most of what I need. Maybe check how \"merged\" status is used elsewhere (e.g., rations skip merged records) to confirm behavior. Let me search for \"merged\" usage."}

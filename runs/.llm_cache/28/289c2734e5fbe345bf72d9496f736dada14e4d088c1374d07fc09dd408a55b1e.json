@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"core/models.py\"}}", "tokens_in": 3495, "tokens_out": 48, "latency_ms": 1177.8, "reasoning": "Check config/settings for now and feature, and core.models Payment for receipt_text. Let me check core/models.py and config/settings.py quickly."}

@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"sms_ok\"}}", "tokens_in": 6360, "tokens_out": 19, "latency_ms": 723.0, "reasoning": ""}

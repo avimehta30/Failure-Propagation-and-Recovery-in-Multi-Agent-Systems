@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"class Household\"}}", "tokens_in": 2990, "tokens_out": 59, "latency_ms": 2315.2, "reasoning": "I have most facts. Check Household model for region access (household.region code) and maybe tests file for R9. Let me check core/models.py Household and tests/test_rations.py existence."}

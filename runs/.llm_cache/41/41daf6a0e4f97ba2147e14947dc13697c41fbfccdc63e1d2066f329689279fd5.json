@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"core/models.py\"}}", "tokens_in": 2009, "tokens_out": 47, "latency_ms": 1324.6, "reasoning": "I need to check SmsMessage model and store helpers. Let me read core/models.py and core/store.py quickly. Maybe just models."}

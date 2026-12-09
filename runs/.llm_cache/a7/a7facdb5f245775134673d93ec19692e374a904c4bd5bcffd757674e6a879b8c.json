@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"run_script\", \"args\": {\"path\": \"scripts/_grep_tmp.py\", \"step\": \"P1\"}}", "tokens_in": 4902, "tokens_out": 29, "latency_ms": 468.3, "reasoning": ""}

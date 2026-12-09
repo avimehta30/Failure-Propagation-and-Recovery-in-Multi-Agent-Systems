@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_function\", \"args\": {\"path\": \"registry/register.py\", \"name\": \"get_household\"}}", "tokens_in": 1239, "tokens_out": 54, "latency_ms": 1447.9, "reasoning": "Check get_household raises KeyError for unknown ids, and household.phone is current registered phone. Read registry/register.py get_household."}

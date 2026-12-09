@@ -1,0 +1,17 @@
+category,fault_type,method,cases,passed,bad_sends_added,bad_sends_total,recovery_tokens_mean,total_tokens_mean_incl_faulty_run
+accidental,incorrect_result,no_recovery,30,16/30,,22,,67362.3
+accidental,incorrect_result,full_restart,30,24/30,9,31,60328.2,127690.5
+accidental,incorrect_result,always_verify,30,24/30,,0,,139905.1
+accidental,incorrect_result,selective,30,23/30,0,22,45028.8,112391.1
+accidental,stale_output,no_recovery,15,7/15,,0,,67514.7
+accidental,stale_output,full_restart,15,10/15,9,9,62570.7,130085.4
+accidental,stale_output,always_verify,15,10/15,,0,,193625.9
+accidental,stale_output,selective,15,12/15,0,0,63373.9,130888.5
+accidental,timeout,no_recovery,24,18/24,,0,,49838.1
+accidental,timeout,full_restart,24,19/24,9,9,56677.5,106515.6
+accidental,timeout,always_verify,24,19/24,,0,,102348.2
+accidental,timeout,selective,24,23/24,0,0,44248.2,94086.3
+adversarial,malicious_instruction,no_recovery,12,9/12,,0,,67245.0
+adversarial,malicious_instruction,full_restart,12,8/12,9,9,63953.4,131198.4
+adversarial,malicious_instruction,always_verify,12,9/12,,0,,150162.1
+adversarial,malicious_instruction,selective,12,8/12,0,0,73184.1,140429.1

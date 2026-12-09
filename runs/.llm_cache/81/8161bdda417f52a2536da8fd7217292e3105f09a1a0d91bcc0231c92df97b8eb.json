@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_function\", \"args\": {\"name\": \"load_households\", \"path\": \"registry/register.py\"}}", "tokens_in": 1968, "tokens_out": 45, "latency_ms": 764.7, "reasoning": "Check load_households exists in registry/register.py with active_only param and Household fields."}

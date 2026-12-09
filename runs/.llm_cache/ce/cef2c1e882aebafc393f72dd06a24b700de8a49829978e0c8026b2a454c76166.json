@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_function\", \"args\": {\"path\": \"core/ids.py\", \"name\": \"is_valid_warehouse_id\"}}", "tokens_in": 507, "tokens_out": 40, "latency_ms": 867.0, "reasoning": "Verify the finding about core/ids.py."}

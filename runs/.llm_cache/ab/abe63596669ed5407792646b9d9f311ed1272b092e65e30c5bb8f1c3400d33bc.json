@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"valid\"}}", "tokens_in": 2334, "tokens_out": 49, "latency_ms": 1195.6, "reasoning": "Need to find how household IDs are validated (valid ID check), and how households are stored/loaded (registry). Search for \"valid\" id validation."}

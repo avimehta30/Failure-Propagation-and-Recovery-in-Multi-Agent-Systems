@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"notifications\"}}", "tokens_in": 1509, "tokens_out": 58, "latency_ms": 1039.2, "reasoning": "I need to check the relevant modules: notifications (queue_sms, sent_messages, delivery_status), registry (get_household), core (next_number, format_sms_id). Let me list notifications dir."}

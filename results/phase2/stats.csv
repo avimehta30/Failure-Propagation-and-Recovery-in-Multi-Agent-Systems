@@ -1,0 +1,9 @@
+category,method_a,method_b,cases,a_passed,b_passed,a_only,b_only,mcnemar_exact_p,measure,mean_a,mean_b,mean_diff,diff_ci95,ratio,ratio_ci95
+accidental,always_verify,full_restart,69,53,53,6,6,1.0,total_tokens,138520,120846,17674,"[9491, 25240]",1.146,"[1.079, 1.212]"
+accidental,selective,full_restart,69,58,53,8,3,0.2266,recovery_tokens,48745,59546,-10801,"[-17234, -3500]",0.819,"[0.706, 0.940]"
+accidental,selective,full_restart,69,58,53,8,3,0.2266,total_tokens,110045,120846,-10801,"[-17234, -3500]",0.911,"[0.855, 0.971]"
+accidental,selective,always_verify,69,58,53,8,3,0.2266,total_tokens,110045,138520,-28475,"[-37790, -17990]",0.794,"[0.732, 0.866]"
+adversarial,always_verify,full_restart,12,9,8,1,0,1.0,total_tokens,150162,131198,18964,"[6041, 31948]",1.145,"[1.045, 1.243]"
+adversarial,selective,full_restart,12,8,8,1,1,1.0,recovery_tokens,73184,63953,9231,"[-7743, 28434]",1.144,"[0.883, 1.460]"
+adversarial,selective,full_restart,12,8,8,1,1,1.0,total_tokens,140429,131198,9231,"[-7743, 28434]",1.07,"[0.941, 1.218]"
+adversarial,selective,always_verify,12,8,9,0,1,1.0,total_tokens,140429,150162,-9733,"[-20603, 3403]",0.935,"[0.862, 1.022]"

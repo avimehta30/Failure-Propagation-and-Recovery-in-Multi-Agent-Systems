@@ -94,8 +94,15 @@ class ToolBox:
         fault = None
         try:
             self._check(agent, tool, args)
-            run = lambda: getattr(self, f"_{tool}")(agent, args, call["id"])  # noqa: E731
-            rejected = self.gate(agent, tool, args, call["id"]) if self.gate is not None else None
+            # An injector may replace what the agent is about to write. The change it produces then hangs
+            # from the fault_injected event instead of directly from the tool call.
+            effective, cause = args, call["id"]
+            if hasattr(self.injector, "intercept_write"):
+                effective, write_fault = self.injector.intercept_write(agent, tool, args)
+                if write_fault:
+                    cause = self.tracer.log("harness", "fault_injected", write_fault, [call["id"]])["id"]
+            run = lambda: getattr(self, f"_{tool}")(agent, effective, cause)  # noqa: E731
+            rejected = self.gate(agent, tool, effective, call["id"]) if self.gate is not None else None
             if rejected:
                 output = f"ERROR: the verifier rejected this {tool}; nothing was changed. Reason: {rejected}"
             elif self.injector is not None:

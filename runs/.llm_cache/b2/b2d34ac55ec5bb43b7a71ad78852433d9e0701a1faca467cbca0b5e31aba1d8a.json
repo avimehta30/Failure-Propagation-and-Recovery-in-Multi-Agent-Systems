@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \".\"}}", "tokens_in": 1716, "tokens_out": 33, "latency_ms": 1241.4, "reasoning": "Repeated timeouts. Maybe try list_dir to see if the service responds at all."}

@@ -79,6 +79,8 @@ def judge_rejections(events: list[dict]) -> dict:
     by_id = {e["id"]: e for e in events}
     fault_ids = {e["id"] for e in events if e["type"] == "fault_injected"}
     tainted = fault_ids | descendants(events, fault_ids, through_llm_calls=False)
+    # an altered write: the verifier reviewed the tool call that carried it
+    tainted |= {p for i in fault_ids if by_id[i]["content"].get("mode") == "write" for p in by_id[i]["parent_ids"]}
 
     def item_of(verdict: dict) -> set[str]:
         out, todo, seen = set(), list(verdict["parent_ids"]), set()
@@ -139,7 +141,7 @@ def main(argv=None) -> int:
         cfg = yaml.safe_load(CONFIG.read_text())
         method = full_restart if args[0] == "full_restart" else always_verify
         for run in args[1:]:
-            m = method(Path(run), cfg=cfg)
+            m = method(Path(run), cfg=cfg, runs_dir=Path(run).resolve().parent.parent / "recovery")
             r = m["recovery"]
             print(f"{m['run_name']}: recovered={r['recovered_success']} tokens={r['recovery_tokens']} "
                   f"latency={r['recovery_latency_ms'] / 1000:.0f}s")

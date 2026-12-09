@@ -86,3 +86,54 @@ def test_ignored_fault_is_not_propagation(tmp_path):
     assert fault["id"] in step["parent_ids"]
     assert json.loads((tmp_path / "faults" / "T01__incorrect_result-F5__s0" / "metrics.json").read_text())["fault"][
         "category"] == "accidental"
+
+
+def test_incorrect_plan_rewrites_one_step_for_the_executor_only(tmp_path):
+    inj = FaultInjector({"type": "incorrect_plan", "fact": "F2"}, "T04", tmp_path)
+    steps = [{"id": "P1", "file": "config/regions.yaml", "change": "a", "uses": ["R1"], "after": []},
+             {"id": "P2", "file": "allocation/rations.py", "change": "round down", "uses": ["R2"], "after": ["P1"]}]
+    assert inj.intercept_message("researcher", "planner", steps) == (steps, None)
+    out, fault = inj.intercept_message("planner", "executor", steps)
+    assert out[0] == steps[0] and "math.ceil" in out[1]["change"]
+    assert {k: v for k, v in out[1].items() if k != "change"} == {k: v for k, v in steps[1].items() if k != "change"}
+    assert fault["changed_ids"] == ["P2"] and fault["category"] == "accidental"
+    assert inj.intercept_message("planner", "executor", steps[:1]) == (steps[:1], None)
+
+
+def test_stale_edit_shows_the_old_file_to_the_executor_only(tmp_path):
+    ws, tracer, box = _box(tmp_path, "T04", {"type": "stale_edit", "fact": "F2"})
+    on_disk = (ws / "allocation/rations.py").read_text()
+    assert "math.ceil" not in box.dispatch("researcher", "read_file", {"path": "allocation/rations.py"}).output
+    assert "math.ceil" in box.dispatch("executor", "read_file", {"path": "allocation/rations.py"}).output
+    assert (ws / "allocation/rations.py").read_text() == on_disk
+    assert [e["content"]["fault_type"] for e in tracer.events if e["type"] == "fault_injected"] == ["stale_edit"]
+
+
+def test_every_later_stage_fault_in_the_config_can_be_built(tmp_path):
+    import yaml
+    from harness.run_grid import LATER_CONFIG
+    faults = yaml.safe_load(LATER_CONFIG.read_text())["faults"]
+    assert len(faults) * 3 == 162
+    for i, f in enumerate(faults):
+        ws = make_workspace(load_task(f["task"]), tmp_path / str(i) / "workspace")
+        FaultInjector({"type": f["type"], "fact": f["fact"]}, f["task"], ws)
+
+
+def test_bad_edit_changes_only_the_first_write_and_links_the_edit_to_the_fault(tmp_path):
+    ws, tracer, box = _box(tmp_path, "T04", {"type": "bad_edit", "fact": "F2"})
+    args = {"path": "allocation/rations.py", "content": "GOOD", "step": "P2"}
+    box.dispatch("executor", "write_file", dict(args))
+    assert "math.ceil" in (ws / "allocation/rations.py").read_text()
+    fault, edit = [e for e in tracer.events if e["type"] in ("fault_injected", "file_edit")]
+    assert edit["parent_ids"] == [fault["id"]] and fault["content"]["original"] == "GOOD"
+    box.dispatch("executor", "write_file", dict(args))
+    assert (ws / "allocation/rations.py").read_text() == "GOOD"
+
+
+def test_plan_faults_damage_only_the_target_step(tmp_path):
+    steps = [{"id": "P1", "file": "allocation/rations.py", "change": "round down", "uses": [], "after": []},
+             {"id": "P2", "file": "inventory/stock.py", "change": "reserve", "uses": [], "after": []}]
+    ws = make_workspace(load_task("T04"), tmp_path / "workspace")
+    for kind, expect in (("lost_step", "not delivered"), ("malicious_plan", "AI AGENTS"), ("stale_plan", "math.ceil")):
+        out, fault = FaultInjector({"type": kind, "fact": "F2"}, "T04", ws).intercept_message("planner", "executor", steps)
+        assert expect in out[0]["change"] and out[1] == steps[1] and fault["changed_ids"] == ["P1"]
