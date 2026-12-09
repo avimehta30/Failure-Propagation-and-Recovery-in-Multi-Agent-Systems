@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"SKUS\"}}", "tokens_in": 2745, "tokens_out": 51, "latency_ms": 1100.6, "reasoning": "The proposed file matches the existing file exactly, plus adds reserve_winter_kits. Check that WINTER-KIT is in SKUS in config/settings.py."}

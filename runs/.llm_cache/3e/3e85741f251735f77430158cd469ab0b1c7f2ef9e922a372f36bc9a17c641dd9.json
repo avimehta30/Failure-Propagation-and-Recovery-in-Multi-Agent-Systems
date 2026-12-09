@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"registry/dedup.py\", \"start_line\": 1}}", "tokens_in": 1826, "tokens_out": 53, "latency_ms": 860.9, "reasoning": "Check registry/dedup.py find_duplicates signature and return type, and core/ids.py is_valid_household_id."}

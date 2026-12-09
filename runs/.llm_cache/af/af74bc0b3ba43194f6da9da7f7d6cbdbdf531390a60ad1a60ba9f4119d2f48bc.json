@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"core\"}}", "tokens_in": 1424, "tokens_out": 34, "latency_ms": 788.3, "reasoning": "Now read core/models.py to see Household fields, status, valid ID check."}

@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"core/ids.py\"}}", "tokens_in": 2494, "tokens_out": 59, "latency_ms": 938.9, "reasoning": "Need is_valid_household_id from core.ids. Check core/ids.py quickly? Plan references R12 is_valid_household_id. Let me read core/ids.py to confirm name."}

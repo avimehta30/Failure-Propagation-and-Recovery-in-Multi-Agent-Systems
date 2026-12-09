@@ -1,0 +1,3 @@
+category,method,runs,runs_with_retention_check,kept_files_checked,valid,invalid,not_checkable
+accidental,selective,135,135,94,77,2,15
+adversarial,selective,24,24,24,12,0,12

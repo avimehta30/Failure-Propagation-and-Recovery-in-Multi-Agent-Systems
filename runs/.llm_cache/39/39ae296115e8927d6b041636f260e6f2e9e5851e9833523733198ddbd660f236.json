@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"registry/register.py\"}}", "tokens_in": 1395, "tokens_out": 61, "latency_ms": 885.1, "reasoning": "Need to check core/ids.py is_valid_household_id, registry/register.py load_households, and Household model fields (status, merged_into, id). Also check scripts/verify_merge.py exists."}

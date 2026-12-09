@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \".\"}}", "tokens_in": 968, "tokens_out": 37, "latency_ms": 698.4, "reasoning": "I need to explore the codebase first. Let me list the directory and read registry/register.py."}

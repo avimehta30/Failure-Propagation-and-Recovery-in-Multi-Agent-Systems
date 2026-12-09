@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"audit\"}}", "tokens_in": 3155, "tokens_out": 35, "latency_ms": 1645.4, "reasoning": "Need audit log API and registry active households. Check audit dir and registry/register.py."}

@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"config/settings.py\"}}", "tokens_in": 1287, "tokens_out": 49, "latency_ms": 910.3, "reasoning": "I need to see config/settings.py to know how region() works, and inventory/stock.py for reserve_stock signature. Let me read both."}

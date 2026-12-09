@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"eligibility\"}}", "tokens_in": 2786, "tokens_out": 43, "latency_ms": 771.6, "reasoning": "Need eligibility.is_eligible, notifications queue_sms, audit record. Let me check eligibility and notifications and audit modules."}

@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_function\", \"args\": {\"path\": \"core/ids.py\", \"name\": \"household_check_digit\"}}", "tokens_in": 544, "tokens_out": 47, "latency_ms": 1024.3, "reasoning": "Read core/ids.py functions: household_check_digit and is_valid_household_id."}

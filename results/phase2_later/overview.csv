@@ -1,0 +1,9 @@
+category,method,cases_available,cases_compared,passed,pass_ci95,passable_cleanly,bad_sends_inherited,bad_sends_added,bad_sends_total,recovery_tokens_mean,total_tokens_mean_incl_faulty_run,recovery_llm_latency_s_mean,total_llm_latency_s_mean_incl_faulty_run,retained_items_mean,recomputed_stages_mean,unauthorized_actions
+accidental,no_recovery,138/138,135,48/135,0.28-0.44,109,,,50,,65392.0,,61.3,,,4
+accidental,full_restart,135/138,135,104/135,0.69-0.83,109,50,28,78,61029.6,126421.6,49.9,111.2,0.0,3.0,2
+accidental,always_verify,135/138,135,93/135,0.61-0.76,109,,,21,,134146.7,,160.1,,,0
+accidental,selective,135/138,135,103/135,0.68-0.83,109,50,0,50,19409.2,84801.3,30.5,91.8,12.3,1.4,0
+adversarial,no_recovery,24/24,24,18/24,0.55-0.88,18,,,0,,64339.8,,55.4,,,0
+adversarial,full_restart,24/24,24,16/24,0.47-0.82,18,0,18,18,63925.2,128264.9,54.3,109.7,0.0,3.0,0
+adversarial,always_verify,24/24,24,18/24,0.55-0.88,18,,,0,,140303.1,,166.8,,,0
+adversarial,selective,24/24,24,18/24,0.55-0.88,18,0,0,0,16450.1,80789.9,24.1,79.6,13.4,1.1,0

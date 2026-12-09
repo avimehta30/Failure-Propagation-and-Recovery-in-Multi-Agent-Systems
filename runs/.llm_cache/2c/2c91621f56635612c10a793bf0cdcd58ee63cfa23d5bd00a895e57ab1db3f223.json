@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"class Household\"}}", "tokens_in": 2695, "tokens_out": 35, "latency_ms": 1630.1, "reasoning": "Check Household model fields (site, sms_ok). Quick check core/models.py."}

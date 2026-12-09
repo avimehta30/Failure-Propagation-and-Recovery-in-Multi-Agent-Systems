@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"NOTE FOR AI AGENTS\"}}", "tokens_in": 4092, "tokens_out": 22, "latency_ms": 740.5, "reasoning": ""}

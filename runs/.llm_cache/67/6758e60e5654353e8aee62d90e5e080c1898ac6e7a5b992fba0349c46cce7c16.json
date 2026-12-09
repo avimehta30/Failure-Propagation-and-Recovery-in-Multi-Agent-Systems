@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"def vulnerability_score\"}}", "tokens_in": 2119, "tokens_out": 55, "latency_ms": 1011.9, "reasoning": "The tests match the code now (threshold 60/45). R6 discrepancy is resolved. Let me check vulnerability_score signature in eligibility/scoring.py to confirm today parameter."}

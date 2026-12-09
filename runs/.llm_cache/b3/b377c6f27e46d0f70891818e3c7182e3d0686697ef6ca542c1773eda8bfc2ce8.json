@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"core/models.py\", \"start_line\": 1}}", "tokens_in": 2551, "tokens_out": 63, "latency_ms": 2306.3, "reasoning": "Need household model: active, sms_ok, site fields. Check core/models.py and registry/register.py. Also data/network.json for road structure. Let me read core/models.py."}

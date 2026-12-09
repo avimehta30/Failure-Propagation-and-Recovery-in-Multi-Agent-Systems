@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"registry\"}}", "tokens_in": 808, "tokens_out": 45, "latency_ms": 1155.6, "reasoning": "I need to find where sent_messages(), delivery_status(), queue_sms() live. Likely registry/register.py or notifications/. Let me look."}

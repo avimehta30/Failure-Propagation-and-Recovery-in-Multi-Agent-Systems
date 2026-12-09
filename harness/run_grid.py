@@ -5,6 +5,9 @@
     python -m harness.run_grid faults --only T04 --workers 4
     python -m harness.run_grid restart          # full restart of every fault run that was injected -> runs/recovery/
     python -m harness.run_grid verify           # always-verify under the same faults               -> runs/recovery/
+    python -m harness.run_grid selective        # Phase 2: dependency-aware recovery               -> runs/recovery/
+    python -m harness.run_grid faults --stage later    # planning- and execution-stage faults, then any
+                                                         # recovery kind with --stage later -> runs/later_stages/
 
 Each run is its own process (python -m harness.run_experiment ...), so one failure does not stop
 the batch. A one-line summary per run is printed as it finishes.
@@ -49,9 +52,27 @@ def run_one(task: str, seed: int, fault: dict | None, runs_dir: Path) -> dict:
 def run_recovery(method: str, fault_run: Path) -> dict:
     proc = subprocess.run([sys.executable, "-m", "harness.recovery", method, str(fault_run)],
                           capture_output=True, text=True)
-    path = RUNS / "recovery" / f"{fault_run.name}__{method}" / "metrics.json"
+    path = fault_run.parent.parent / "recovery" / f"{fault_run.name}__{method}" / "metrics.json"
     if not path.exists():
         return {"run_name": f"{fault_run.name}__{method}", "error": (proc.stdout + proc.stderr)[-500:]}
+    return json.loads(path.read_text())
+
+
+LATER_CONFIG = CONFIG.parent / "phase2_stages.yaml"
+PHASE2 = ("selective",)
+
+
+def run_phase2(method: str, fault_run: Path, runs_dir: Path | None = None) -> dict:
+    """One Phase 2 recovery in its own process. A finished run (metrics.json exists) is not redone, and a
+    failure is returned as an error entry instead of stopping the batch."""
+    runs_dir = runs_dir or fault_run.parent.parent / "recovery"
+    name = f"{fault_run.name}__{method}"
+    path = runs_dir / name / "metrics.json"
+    if not path.exists():
+        proc = subprocess.run([sys.executable, "-m", "harness.selective", method, str(fault_run),
+                               "--runs-dir", str(runs_dir)], capture_output=True, text=True)
+        if not path.exists():
+            return {"run_name": name, "error": (proc.stdout + proc.stderr)[-500:]}
     return json.loads(path.read_text())
 
 
@@ -73,22 +94,27 @@ def line(m: dict) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["clean", "faults", "restart", "verify"])
+    ap.add_argument("kind", choices=["clean", "faults", "restart", "verify", *PHASE2])
     ap.add_argument("--only", nargs="*", help="task ids to include")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--stage", choices=["main", "later"], default="main", help="which fault grid to use")
     args = ap.parse_args(argv)
-    cfg = yaml.safe_load(CONFIG.read_text())
-    if args.kind in ("restart", "verify"):
-        method = "full_restart" if args.kind == "restart" else "always_verify"
-        injected = [p.parent for p in sorted((RUNS / "faults").glob("*/metrics.json"))
+    if args.kind == "clean" and args.stage != "main":
+        ap.error("clean runs are shared by both grids")
+    root, config = (RUNS, CONFIG) if args.stage == "main" else (RUNS / "later_stages", LATER_CONFIG)
+    cfg = yaml.safe_load(config.read_text())
+    if args.kind in ("restart", "verify", *PHASE2):
+        method = {"restart": "full_restart", "verify": "always_verify"}.get(args.kind, args.kind)
+        injected = [p.parent for p in sorted((root / "faults").glob("*/metrics.json"))
                     if json.loads(p.read_text()).get("propagation", {}).get("injected")
                     and (not args.only or p.parent.name.split("__")[0] in args.only)]
-        print(f"{len(injected)} {method} runs -> {RUNS / 'recovery'}", flush=True)
+        print(f"{len(injected)} {method} runs -> {root / 'recovery'}", flush=True)
         with ThreadPoolExecutor(args.workers) as pool:
-            for fut in as_completed([pool.submit(run_recovery, method, r) for r in injected]):
+            work = run_phase2 if args.kind in PHASE2 else run_recovery
+            for fut in as_completed([pool.submit(work, method, r) for r in injected]):
                 print(line(fut.result()), flush=True)
         return 0
-    runs_dir = CLEAN if args.kind == "clean" else RUNS / "faults"
+    runs_dir = CLEAN if args.kind == "clean" else root / "faults"
     todo = jobs(args.kind, cfg, set(args.only) if args.only else None)
     print(f"{len(todo)} runs -> {runs_dir}", flush=True)
     with ThreadPoolExecutor(args.workers) as pool:

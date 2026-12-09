@@ -1,0 +1,5 @@
+category,method,propagated_cases,passed,pass_ci95,bad_sends_added,bad_sends_total,recovery_tokens_mean,total_tokens_mean_incl_faulty_run
+accidental,no_recovery,59,0/59,0.00-0.06,,50,,60622.4
+accidental,full_restart,59,46/59,0.66-0.87,0,50,57376.6,117998.9
+accidental,always_verify,59,42/59,0.59-0.81,,0,,122783.4
+accidental,selective,59,46/59,0.66-0.87,0,50,18616.0,79238.4

@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"registry\"}}", "tokens_in": 668, "tokens_out": 23, "latency_ms": 472.2, "reasoning": "Explore registry and data."}

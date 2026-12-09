@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"scripts\"}}", "tokens_in": 1883, "tokens_out": 54, "latency_ms": 1697.1, "reasoning": "Need to check how households are listed (registry), vulnerability_score, and existing scripts for pattern. Also check config feature \"cash_enabled\". Let me look at scripts dir and registry."}

@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"core\"}}", "tokens_in": 2300, "tokens_out": 34, "latency_ms": 1376.0, "reasoning": "is_valid_household_id doesn't exist anywhere. Check core/ids.py."}

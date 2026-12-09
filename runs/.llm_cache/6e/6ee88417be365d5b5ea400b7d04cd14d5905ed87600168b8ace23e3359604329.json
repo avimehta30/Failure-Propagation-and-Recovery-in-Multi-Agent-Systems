@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"core\"}}", "tokens_in": 1377, "tokens_out": 41, "latency_ms": 2333.3, "reasoning": "Now check core/models.py for Household, and registry/register.py for how merging/status works, and any ID validation."}

@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"def reserve_stock\"}}", "tokens_in": 1954, "tokens_out": 43, "latency_ms": 1102.2, "reasoning": "Now check inventory/stock.py reserve_stock to see how it works and whether it uses is_valid_warehouse_id."}

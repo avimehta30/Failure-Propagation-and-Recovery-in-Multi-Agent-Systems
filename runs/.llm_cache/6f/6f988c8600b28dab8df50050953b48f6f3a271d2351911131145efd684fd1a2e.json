@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"eligibility/scoring.py\", \"start_line\": 1}}", "tokens_in": 1031, "tokens_out": 53, "latency_ms": 686.3, "reasoning": "I need to check vulnerability_score signature and how it works, and household status. Let me read eligibility/scoring.py."}

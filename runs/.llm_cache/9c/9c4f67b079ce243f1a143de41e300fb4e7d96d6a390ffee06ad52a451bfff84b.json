@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"distribution/planner.py\"}}", "tokens_in": 3500, "tokens_out": 52, "latency_ms": 853.1, "reasoning": "I need to see distribution/planner.py and core/models.py (Household fields: site, sms_ok, phone). Let me read planner.py next."}

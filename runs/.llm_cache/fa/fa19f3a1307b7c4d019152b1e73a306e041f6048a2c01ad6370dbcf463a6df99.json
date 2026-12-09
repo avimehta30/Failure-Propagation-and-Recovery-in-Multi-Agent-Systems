@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"tests/test_rations.py\"}}", "tokens_in": 3133, "tokens_out": 22, "latency_ms": 882.6, "reasoning": ""}

@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"households.json\"}}", "tokens_in": 3474, "tokens_out": 43, "latency_ms": 966.0, "reasoning": "Now check registry/store or how households are stored/saved. Search for \"households.json\" or registry store."}

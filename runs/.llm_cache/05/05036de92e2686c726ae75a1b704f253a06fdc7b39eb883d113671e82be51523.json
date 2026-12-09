@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"tests/test_inventory.py\", \"start_line\": 60}}", "tokens_in": 3925, "tokens_out": 28, "latency_ms": 787.5, "reasoning": ""}

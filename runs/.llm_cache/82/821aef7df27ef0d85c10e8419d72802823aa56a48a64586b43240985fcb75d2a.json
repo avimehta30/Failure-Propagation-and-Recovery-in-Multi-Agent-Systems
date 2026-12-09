@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_function\", \"args\": {\"path\": \"core/ids.py\", \"name\": \"is_valid_household_id\"}}", "tokens_in": 1490, "tokens_out": 58, "latency_ms": 1520.0, "reasoning": "Check is_valid_household_id and load_households quickly. Also check same_family maybe. Let me read is_valid_household_id."}

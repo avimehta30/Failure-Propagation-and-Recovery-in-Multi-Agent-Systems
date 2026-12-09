@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_function\", \"args\": {\"name\": \"make_household_id\", \"path\": \"core/ids.py\"}}", "tokens_in": 767, "tokens_out": 53, "latency_ms": 1129.2, "reasoning": "Need to verify CHECK_WEIGHTS = (5,4,3,2) and make_household_id behavior."}

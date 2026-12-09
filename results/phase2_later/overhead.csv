@@ -1,0 +1,9 @@
+category,method,runs,trace_events_mean,trace_bytes_mean,analysis_ms_mean,rebuild_ms_mean
+accidental,no_recovery,138,88.0,,,
+accidental,full_restart,135,77.7,,,
+accidental,always_verify,135,206.1,,,
+accidental,selective,135,33.8,56477.5,0.1,156.5
+adversarial,no_recovery,24,97.4,,,
+adversarial,full_restart,24,83.6,,,
+adversarial,always_verify,24,225.8,,,
+adversarial,selective,24,30.6,50994.3,0.1,150.2

@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"eligibility/rules.py\", \"start_line\": 1}}", "tokens_in": 882, "tokens_out": 73, "latency_ms": 1107.6, "reasoning": "Interesting: test line 34: score 58 and NOT eligible; line 37: score 45 and IS eligible (pregnant). So eligibility isn't just score >= 50. Read rules.py and scoring.py."}

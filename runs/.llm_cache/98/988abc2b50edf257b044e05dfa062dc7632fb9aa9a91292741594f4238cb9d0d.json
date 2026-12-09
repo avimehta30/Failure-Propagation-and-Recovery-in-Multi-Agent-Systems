@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"cycle_payments\"}}", "tokens_in": 2038, "tokens_out": 19, "latency_ms": 974.8, "reasoning": ""}

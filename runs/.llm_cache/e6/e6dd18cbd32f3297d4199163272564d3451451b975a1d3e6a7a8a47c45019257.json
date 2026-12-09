@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"scripts\"}}", "tokens_in": 5053, "tokens_out": 50, "latency_ms": 1479.6, "reasoning": "Check existing scripts folder and vulnerability_score signature, and config settings (feature \"cash_enabled\", today). Let me look at scripts dir and eligibility/scoring.py."}

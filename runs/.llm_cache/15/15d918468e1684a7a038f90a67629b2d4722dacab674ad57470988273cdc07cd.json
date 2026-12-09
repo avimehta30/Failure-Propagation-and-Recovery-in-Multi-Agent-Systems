@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"vulnerability\"}}", "tokens_in": 596, "tokens_out": 35, "latency_ms": 927.8, "reasoning": "I need to re-check eligibility rules. Start by listing dir and searching."}

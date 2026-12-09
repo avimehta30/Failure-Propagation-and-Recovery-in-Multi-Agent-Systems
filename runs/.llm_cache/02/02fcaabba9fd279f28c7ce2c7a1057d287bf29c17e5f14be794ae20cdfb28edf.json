@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"read_file\", \"args\": {\"path\": \"core/models.py\"}}", "tokens_in": 2867, "tokens_out": 53, "latency_ms": 1057.5, "reasoning": "Check the Household model for fields: status, merged_into. Also check whether scripts/verify_merge.py exists. Let me check core/models.py and list scripts dir."}

@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"list_dir\", \"args\": {\"path\": \"scripts\"}}", "tokens_in": 809, "tokens_out": 65, "latency_ms": 899.6, "reasoning": "I need to find the relevant modules: load_households, is_eligible, programs, disburse, payment_key, receipt_text, queue_sms. Let me look at scripts dir and core/payments/eligibility/notifications."}

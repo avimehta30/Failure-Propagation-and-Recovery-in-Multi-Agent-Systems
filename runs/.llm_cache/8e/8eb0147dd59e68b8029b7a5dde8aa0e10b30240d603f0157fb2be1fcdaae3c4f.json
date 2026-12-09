@@ -1,0 +1,1 @@
+{"model": "api-glm-5.3-flash", "text": "{\"tool\": \"search_code\", \"args\": {\"query\": \"cycle\"}}", "tokens_in": 2063, "tokens_out": 18, "latency_ms": 544.4, "reasoning": ""}
