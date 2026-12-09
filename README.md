@@ -64,11 +64,11 @@ Phase 1 measures how mistakes spread, and compares two simple ways to recover. I
 
 **Checking every step.** A second AI reviewed each finding, plan step, and edit before it was passed on. That check stopped the mistakes we injected. It cost more than twice as much, and it sometimes rejected work that was already correct.
 
-The full write-up is in [`report/main.pdf`](report/main.pdf). It is written for readers with no AI background. The tables behind these numbers are in [`results/summary.md`](results/summary.md).
+The full write-up is the course report, submitted separately. The tables behind the Phase 1 numbers are in [`results/summary.md`](results/summary.md). The Phase 2 tables are in [`results/phase2/summary.md`](results/phase2/summary.md) (research-stage faults) and [`results/phase2_later/summary.md`](results/phase2_later/summary.md) (planning- and execution-stage faults).
 
 ## Getting started
 
-You need Python 3.11 and Git. You do not need an API key to run the checks below, or to replay the experiments we already ran.
+You need Python 3.10 or newer and Git (we tested on 3.10). You do not need an API key to run the checks below, or to replay the experiments we already ran.
 
 ### 1. Download the project
 
@@ -82,14 +82,14 @@ cd Failure-Propagation-and-Recovery-in-Multi-Agent-Systems
 ### 2. Install
 
 ```bash
-python3.11 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ### 3. Run the checks
 
-This runs 175 automatic checks. None of them call an AI model.
+This runs 249 automatic checks (about 90 seconds). None of them call an AI model.
 
 ```bash
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest
@@ -108,7 +108,7 @@ That command writes `runs/T01__clean__s0/`.
 - `metrics.json` is the grade and the cost.
 - `trace.jsonl` is the step-by-step record of what the agents did.
 
-### 5. Rebuild the tables in the report
+### 5. Rebuild the Phase 1 results
 
 These commands take a few minutes. They still reuse saved answers, so they are free.
 
@@ -124,6 +124,43 @@ The tables match `results/`, except the timing columns. A replay finishes in abo
 
 If you want the original records instead of a replay, download them from the [GitHub release](https://github.com/avimehta30/Failure-Propagation-and-Recovery-in-Multi-Agent-Systems/releases).
 
+### 6. Rebuild the Phase 2 results (selective recovery, all three stages)
+
+Phase 2 adds a third recovery method, **selective recovery**, and 162 more fault runs that inject faults while the planner hands over its plan and while the executor works. Step 5 must be done first, because it creates the 81 research-stage fault runs that selective recovery repairs. Then:
+
+```bash
+# Research-stage faults (the same 81 runs as Phase 1)
+python -m harness.run_grid selective                 # -> runs/recovery/
+
+# Planning- and execution-stage faults (162 new fault runs), and all three recovery methods on them
+python -m harness.run_grid faults    --stage later   # -> runs/later_stages/faults/
+python -m harness.run_grid restart   --stage later   # -> runs/later_stages/recovery/
+python -m harness.run_grid verify    --stage later
+python -m harness.run_grid selective --stage later
+
+# Tables, statistics and figures
+python -m analysis.phase2 --out results/phase2                                  # research stage
+python -m analysis.phase2 --runs runs/later_stages --out results/phase2_later   # planning + execution
+```
+
+Replaying all of steps 5 and 6 took about 3 minutes on an 8-core laptop (add `--workers 8` to any `run_grid` command to use more cores). The statistics use a fixed random seed, so they come out the same each time.
+
+Each output folder holds `summary.md` (every table, with the statistics) and the same tables as CSV files, plus the figures in `figures/`.
+
+### What "reproducible" means here
+
+Every model answer we received is saved in `runs/.llm_cache/`, so anyone can **replay** every run exactly, with no API key and no cost. We tested this on a fresh download of the repository, with no key set:
+
+- **Research stage (Phase 1 and selective recovery):** the replay matches the committed tables exactly in every column except timing.
+- **Planning and execution stages:** every task result and every count of texts and payments sent by mistake matches, and so do all full-restart and selective-recovery numbers, **with two exceptions**:
+  - One run, always-verify on the T09 wrong-edit fault with seed 0 (`T09__bad_edit-F9__s0__always_verify`), cannot be replayed: one of its model answers is not in the saved cache, so the replay stops with "not set: OPENAI_BASE_URL". Its result is in the committed tables, but a replay has one fewer always-verify case (158 instead of 159) unless you supply your own key, and a live answer may differ.
+  - In 26 always-verify runs, the token total differs slightly from the committed one (for example 73,940 against 73,522). Pass or fail and the send counts are the same.
+- **Timing columns** always differ, because replays do not wait for the model.
+
+What replay cannot show is that the model would give the same answers again. A live model varies slightly from run to run even with fixed settings, so a fresh live run should show the same pattern, not identical numbers (see "Checking the results yourself", level 3).
+
+`python -m analysis.verify_runs` (see below) checks the research-stage runs and tables only. It does not yet check the planning- and execution-stage runs.
+
 ## The 267 runs
 
 These are four batches of the same 8 tickets, run by the researcher, planner, and executor.
@@ -135,6 +172,11 @@ These are four batches of the same 8 tickets, run by the researcher, planner, an
   - **81 always-verify runs:** run the ticket again with the same fault, but check every finding, plan step, and edit before the next agent uses it.
 
   81 + 81 = 162. This measures whether either method gets the ticket right, and what that costs.
+
+### Phase 2 adds more runs
+
+- **162 more fault runs.** The same 27 setups are injected at two more stages, while the planner hands over its plan (81) and while the executor works (81). Three execution timeouts never fired, so 240 of the 243 fault runs across the three stages are repaired.
+- **Recovery runs for all three methods.** Full restart, always-verify and selective recovery are each run on the 240 fault runs: 3 × 240 = 720 recovery runs.
 
 ## Checking the results yourself
 
@@ -198,7 +240,7 @@ A new model cannot reuse our saved answers, so those runs spend real money. Keep
 | `harness/` | The referee. It sets up each run, injects faults, grades the result, and runs the two recovery methods |
 | `tracing/` | Records every event and what it was built from, so a mistake can be followed through the team |
 | `analysis/` | Turns the runs into the tables in `results/`, and checks the runs are consistent (`verify_runs.py`) |
-| `tests/` | The 175 automatic checks |
+| `tests/` | The 249 automatic checks |
 | `runs/` | Output from your own runs. This folder is not uploaded to GitHub, except the saved model answers |
 
 ## Words used in this project
